@@ -54,9 +54,9 @@
   .icon-btn{width:46px; height:46px; padding:0; font-size:20px;}
 
   /* ---------- 시작 · 대기실 ---------- */
-  #startScreen, #lobbyScreen{align-items:center; justify-content:center; overflow-y:auto; padding:16px;}
+  #startScreen, #lobbyScreen{align-items:center; overflow-y:auto; padding:16px;}
   .panel{
-    width:min(580px, 100%); background:rgba(250,245,232,.95); border:2px solid var(--sumi); border-radius:16px; padding:20px 24px 18px;
+    margin:auto; width:min(580px, 100%); flex:0 0 auto; background:rgba(250,245,232,.95); border:2px solid var(--sumi); border-radius:16px; padding:20px 24px 18px;
     box-shadow:0 6px 0 rgba(42,37,32,.85), 0 18px 40px rgba(42,37,32,.22); position:relative; overflow:hidden;
   }
   .panel::before{content:""; position:absolute; inset:6px; border:1px solid rgba(200,65,47,.45); border-radius:11px; pointer-events:none;}
@@ -89,6 +89,7 @@
   .seat.filled{border:2px solid var(--sumi); background:#fbf3dc; color:var(--sumi);}
   .seat.me{background:#f6dfb0;}
   .seat.cpu{border-style:solid; border-color:rgba(42,37,32,.4); background:#efe6cf; color:var(--sumi-soft);}
+  #lobbyScreen .title .ko{font-size:34px;}
   .lobby-msg{text-align:center; font-size:15px; color:var(--beni); min-height:22px; margin:8px 0 0;}
 
   /* ---------- 카드 ---------- */
@@ -122,6 +123,7 @@
   .topbar .btn.small{padding:0 16px; font-size:16px;}
   .pill{padding:0 14px; border-radius:23px; border:2px solid var(--sumi); background:#fbf5e6; display:inline-flex; align-items:center; gap:6px; font-size:16px; white-space:nowrap;}
   .turn-pill{margin-left:auto; min-width:210px; justify-content:center;}
+  .topbar .btn{flex:0 0 auto; white-space:nowrap;} .turn-pill .tn{min-width:0; overflow:hidden; text-overflow:ellipsis;} .turn-pill .sec{flex:0 0 auto;}
   .turn-pill.me{background:var(--ai); color:#f6ecd6; border-color:var(--ai-deep);}
   .turn-pill.hurry{background:var(--beni); color:#fff; animation:pulse .5s infinite alternate;}
   @keyframes pulse{to{transform:scale(1.04);}}
@@ -155,6 +157,7 @@
   .table.compact .sb .cnt b{margin-left:0;}
   .rc{position:absolute; transform:translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; gap:4px; --cw:var(--rcw, 80px);}
   .rc .who{font-size:14px; line-height:20px; color:#f6ecd6; background:rgba(10,22,38,.7); border:1px solid rgba(233,220,189,.35); padding:1px 10px; border-radius:10px; white-space:nowrap; max-width:var(--labW, 128px); overflow:hidden; text-overflow:ellipsis; font-family:var(--serif); font-weight:700;}
+  .rc .who:has(.wn){display:flex;} .rc .wn{min-width:0; overflow:hidden; text-overflow:ellipsis;} .rc .wc{flex:0 0 auto;}
   .rc .who b{font-size:15px; color:var(--kin-2);}
   .rc.me .who{background:var(--kin); color:#2a1a08; border-color:var(--kin-2);}
   .rc.turn .who{background:var(--kin-2); color:#2a1a08; box-shadow:0 0 14px 4px rgba(240,201,106,.6);}
@@ -181,7 +184,7 @@
   #deckBox{left:calc(-1 * var(--pd, 60px));} #discBox{left:var(--pd, 60px);}
   .pile{display:flex; flex-direction:column; align-items:center; gap:4px; font-size:13px;}
   .pile b{font-family:var(--serif); font-size:16px;}
-  .pile .stack{position:relative;}
+  .pile{white-space:nowrap;} .pile .stack{position:relative;}
   .pile .stack .fc + .fc{position:absolute; left:3px; top:-3px;}
   .ev-line{position:absolute; left:12px; bottom:10px; z-index:2; max-width:32%; min-height:28px; padding:4px 12px; border-radius:14px; background:rgba(10,22,38,.55); color:#f6ecd6; font-size:14px; display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .ev-line .lbl{font-size:12px; padding:1px 7px; border-radius:8px; background:rgba(246,236,214,.2); flex:0 0 auto;}
@@ -229,12 +232,25 @@
   .acts{flex:0 0 auto;}
   .acts .btn{min-width:110px;}
 
+  /* 관전: 내 손패 칸을 숨겨 탁자를 넓게 */
+  body.spec #mine{display:none;}
+  .spec-tag{display:inline-block; padding:0 9px; margin-right:6px; border-radius:9px; background:var(--kin); color:#2a1a08; font-size:14px; font-weight:700;}
+  .watch-line{margin:8px 0 0; font-size:14px; line-height:20px; color:var(--sumi-soft); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .watch-line:empty{display:none;}
+
   /* 창 */
   .modal-bg{position:fixed; inset:0; z-index:100; background:rgba(20,26,40,.55); display:flex; align-items:center; justify-content:center; padding:14px;}
   .modal{width:min(560px, 100%); max-height:100%; overflow-y:auto; background:var(--washi); border:2px solid var(--sumi); border-radius:14px; padding:18px 20px; box-shadow:0 8px 0 rgba(42,37,32,.9);}
   .modal h2{margin:0 0 4px; font-family:var(--brush); font-weight:400; font-size:28px; text-align:center;}
   .modal .sub{margin:0 0 12px; text-align:center; font-size:15px; color:var(--sumi-soft);}
   .modal-actions{display:flex; gap:10px; justify-content:center; margin-top:14px;}
+  /* 내용이 길어 창 안에서 스크롤돼도 아래 버튼은 늘 보이게 */
+  .modal > .modal-actions{position:sticky; bottom:-18px; z-index:5; margin:4px -20px -18px; padding:10px 20px 18px; background:var(--washi);}
+  .modal-actions.three{display:grid; grid-template-columns:repeat(3, 1fr);} .modal-actions.three .btn{padding:0 4px; white-space:nowrap;}
+  /* 방 코드 숫자판: 3칸씩 가지런히 */
+  .pad{display:grid; gap:8px 10px; width:min(340px, 100%); margin:0 auto;}
+  .pad .btn{padding:0;}
+  table.res td:first-child, table.res th:first-child{white-space:nowrap;}
   .menu-list{display:flex; flex-direction:column; gap:10px;}
   .rule{margin:0 0 10px; font-size:15px; line-height:1.6;}
   .rule b{font-family:var(--serif);}
@@ -283,9 +299,68 @@
     :root{--hw:48px;}
     .seats{grid-template-columns:repeat(2,1fr);}
     .tgs.c6{grid-template-columns:repeat(3,1fr);}
-    .topbar{gap:6px;} .topbar .btn.small{padding:0 10px;}
+    .topbar{gap:5px;} .topbar .btn.small{padding:0 8px; font-size:15px;} .topbar .icon-btn{width:40px;}
+    .turn-pill{padding:0 9px; font-size:14px; gap:4px; flex:0 1 auto;}
     .sb .nm{font-size:13px;}
     .gone-grid{grid-template-columns:repeat(5, 1fr);}
+    /* 휴대폰 세로: 시작·대기실 버튼이 한 화면에 들어오게 촘촘히 */
+    #startScreen, #lobbyScreen{padding:8px 8px 14px;}
+    .panel{padding:14px 14px 12px;}
+    .panel .opt{grid-template-columns:52px 1fr; gap:8px; margin:10px 0;}
+    .panel .tgs.c6{grid-template-columns:repeat(6,1fr); gap:4px;}
+    .panel .tg{height:42px; font-size:15px;}
+    .panel .actions{margin-top:10px;}
+    #lobbyScreen .title{margin-bottom:4px;} #lobbyScreen .title .ko{font-size:26px;} #lobbyScreen .title .en{display:none;}
+    #lobbyScreen .code-big{margin:4px 0 10px;} #lobbyScreen .code-big span{width:44px; height:50px; font-size:30px;}
+    .seats{gap:6px;} .seat{height:46px; gap:0;} .seat .who{font-size:11px; line-height:15px;} .seat .nm{font-size:15px; line-height:20px;}
+    .lobby-msg{font-size:14px; line-height:19px; min-height:38px; margin:2px 0 0;}
+    #lobbyScreen{padding:4px 8px 8px;} #lobbyScreen .opt{margin:8px 0 6px;} #lobbyScreen .actions{margin-top:6px;}
+    .panel .actions .btn{padding:0 8px; font-size:18px; white-space:nowrap;}
+  }
+  /* 태블릿 가로(디벗): 왼쪽 = 제목·방 코드·자리, 오른쪽 = 고르기와 큰 버튼. 주소창·탭 줄이 높이를 먹어도 한 화면에 다 보이게 */
+  @media (orientation:landscape) and (min-width:640px) and (max-height:840px){
+    #startScreen, #lobbyScreen{padding:12px 16px 18px;}
+    .panel{width:min(980px, 100%); padding:22px 28px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:30px; align-items:center;}
+    .panel .sun{right:auto; left:-36px;}
+    .p-main{grid-column:2; grid-row:1 / span 2;}
+    .p-head{grid-column:1; grid-row:1;}
+    .foot{grid-column:1; grid-row:2; align-self:end;}
+    .p-main .opt{margin:0;}
+    #startScreen .logo-cards{--cw:52px; margin-bottom:14px;}
+    #lobbyScreen .p-head{grid-row:1 / span 2;}
+    #lobbyScreen .seats{grid-template-columns:repeat(2,1fr);}
+    #lobbyScreen .seat{height:58px;}
+    #lobbyScreen .code-big{margin-bottom:12px;}
+    .lobby-msg{min-height:44px; line-height:22px;}
+    .actions .btn{max-width:none; padding:0 12px;}
+  }
+  @media (orientation:landscape) and (min-width:640px) and (max-height:580px){
+    #startScreen, #lobbyScreen{padding:8px 12px 14px;}
+    .panel{padding:14px 22px;}
+    .panel .sun{width:90px; height:90px;}
+    .panel .opt{gap:8px 12px;} .panel .tg, .panel .name-input{height:40px;}
+    .panel .actions{margin-top:12px;}
+    #lobbyScreen .title{margin-bottom:4px;} #lobbyScreen .title .ko{font-size:28px;} #lobbyScreen .title .en{font-size:12px; margin:0;}
+    #lobbyScreen .code-big{margin:2px 0 10px;} #lobbyScreen .code-big span{width:46px; height:50px; font-size:32px;}
+    .seats{gap:6px;} #lobbyScreen .seat{height:46px; gap:0;} .seat .who{font-size:11px; line-height:15px;} .seat .nm{font-size:15px; line-height:20px;}
+  }
+  /* 낮은 가로 화면의 방 코드 창: 왼쪽 = 코드와 버튼, 오른쪽 = 숫자판 */
+  @media (orientation:landscape) and (min-width:640px) and (max-height:580px){
+    .modal.keypad{width:min(680px, 100%); display:grid; grid-template-columns:1fr 1fr; column-gap:24px; align-items:center;}
+    .modal.keypad > *{grid-column:1;}
+    .modal.keypad .code-big{margin:6px 0;}
+    .modal.keypad .sub{margin:0;}
+    .modal.keypad .pad{grid-column:2; grid-row:1 / span 4;}
+    .modal.keypad .modal-actions{position:static; margin:0; padding:6px 0 0;}
+  }
+  /* 휴대폰 가로 */
+  @media (orientation:landscape) and (min-width:640px) and (max-height:400px){
+    #startScreen, #lobbyScreen{padding:4px 8px 10px;}
+    .panel{padding:10px 18px;}
+    .panel .opt{gap:5px 10px;} .panel .tg, .panel .name-input{height:36px;}
+    .panel .actions{margin-top:8px;} .panel .btn.big{height:42px;}
+    #lobbyScreen .title, #lobbyScreen .lobby-lbl{display:none;}
+    #lobbyScreen .seat{height:42px;}
   }
 </style>
 </head>
@@ -295,8 +370,11 @@
 <div class="screen" id="startScreen">
   <div class="panel">
     <div class="sun"></div>
+    <div class="p-head">
     <div class="logo-cards" id="logoCards"></div>
     <div class="title"><div class="ko">후지 플러시</div><div class="en">FUJI FLUSH</div></div>
+    </div>
+    <div class="p-main">
     <div class="opt">
       <div class="opt-label">닉네임</div>
       <input class="name-input" id="nameInput" maxlength="8" autocomplete="off" placeholder="실명 말고 별명 (8자까지)">
@@ -312,6 +390,7 @@
     <div class="actions solo-only"><button class="btn primary big" id="soloBtn">시작</button></div>
     <div class="actions online-only"><button class="btn primary big" id="createBtn">방 만들기</button><button class="btn big" id="joinBtn">코드로 들어가기</button></div>
     <p class="note online-only" id="onlineNote">친구들과 방 코드로 모여 실시간으로 겨뤄요 · 3~8명</p>
+    </div>
     <div class="foot"><span id="verLabel"></span><button class="btn small" id="rulesBtnStart">규칙 보기</button></div>
   </div>
 </div>
@@ -320,17 +399,22 @@
 <div class="screen hidden" id="lobbyScreen">
   <div class="panel">
     <div class="sun"></div>
-    <div class="title"><div class="ko" style="font-size:34px">후지 플러시</div><div class="en">온라인 대전</div></div>
+    <div class="p-head">
+    <div class="title"><div class="ko">후지 플러시</div><div class="en">온라인 대전</div></div>
     <div class="lobby-lbl">방 코드</div>
     <div class="code-big" id="lobbyCode"></div>
     <div class="seats" id="lobbySeats"></div>
+    </div>
+    <div class="p-main">
     <div class="opt" id="lobbyOpts">
       <div class="opt-label">인원</div><div class="tgs c6" data-opt="seats"></div>
       <div class="opt-label">컴퓨터</div><div class="tgs c2" data-opt="level"></div>
       <div class="opt-label">시간</div><div class="tgs c2" data-opt="sec"></div>
     </div>
+    <div class="watch-line" id="lobbyWatch"></div>
     <p class="lobby-msg" id="lobbyMsg"></p>
     <div class="actions"><button class="btn big" id="leaveLobbyBtn">나가기</button><button class="btn primary big" id="startBtn">시작!</button></div>
+    </div>
   </div>
 </div>
 
@@ -378,7 +462,7 @@
    ===================================================================== */
 const CONFIG = {
   APP_NAME: '후지 플러시',
-  APP_VERSION: 'v1.2',          // 고쳐서 다시 올릴 때 올려 주세요. 시작 화면 왼쪽 아래에 보입니다.
+  APP_VERSION: 'v1.4',          // 고쳐서 다시 올릴 때 올려 주세요. 시작 화면 왼쪽 아래에 보입니다.
   // 카드 구성 {숫자: 장수} — 모두 90장. 실물 카드와 다르면 여기만 고치면 됩니다.
   DECK: { 2: 16, 3: 12, 4: 9, 5: 8, 6: 6, 7: 6, 8: 5, 9: 4, 10: 4, 11: 4, 12: 3, 13: 3, 14: 3, 15: 2, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1 },
   HAND: { 3: 6, 4: 6, 5: 6, 6: 6, 7: 5, 8: 5 },   // 인원별 처음 손패 장수
@@ -392,6 +476,9 @@ const CONFIG = {
   HOST_TIMEOUT_SEC: 30,         // 방장(심판) 소식이 이만큼 끊기면 다른 학생이 심판을 이어받음
   HOST_BEAT_SEC: 4,
   ROOM_EXPIRE_HOURS: 24,
+  ALLOW_WATCH: true,            // 관전 허용 (false면 관전 버튼이 숨겨짐)
+  MAX_WATCHERS: 10,             // 한 방에 관전할 수 있는 사람 수 (무료 요금제는 DB 전체 동시 접속 100개까지라 넉넉히 잡지 않음)
+  WATCH_NAMES_MAX: 6,           // 대기실에 이름을 보여 줄 관전자 수 (넘으면 '외 N명')
   CPU_NAMES: ['컴퓨터1', '컴퓨터2', '컴퓨터3', '컴퓨터4', '컴퓨터5', '컴퓨터6', '컴퓨터7'],
   GROUP_COLORS: ['#e0a526', '#22a67a', '#a65fd6', '#2b8fd6', '#d6589a', '#7cb83a'],   // 힘을 합친 묶음 띠 색 (빨강은 '밟힘' 표시라 뺌)
 };
@@ -808,7 +895,7 @@ const objOf = v => '013678'.includes(String(v).slice(-1)) ? '을' : '를';
 
 function onGameChanged(){
   const g = S.game; if (!g) return;
-  if (S.me < 0) {
+  if (S.me < 0 && !O.spec) {
     if (g.phase === 'over' && g.result && S.resultShown !== g.gameId) { S.resultShown = g.gameId; showScreen('gameScreen'); setTimeout(showResult, 900); }
     return;
   }
@@ -878,7 +965,9 @@ function hideAnnounce(){ clearTimeout(annTimer); $('announce').classList.remove(
    그리기
    ===================================================================== */
 // 원형 자리: 나(offset 0)는 아래, 다음 사람부터 시계 방향(아래→왼쪽→위→오른쪽)
-const offsetOf = s => (s - S.me + S.game.seats.length) % S.game.seats.length;
+// 관전자는 자리가 없으므로 첫 자리를 아래에 둠
+const baseSeat = () => Math.max(0, S.me);
+const offsetOf = s => (s - baseSeat() + S.game.seats.length) % S.game.seats.length;
 // 탁자 크기에 맞춰 자리(카드+이름표)를 더미 둘레에 놓고, 겹치지 않는 가장 큰 카드 크기를 찾음
 //  · 둥근 고리(원 → 둥근 네모)를 먼저 쓰고, 납작한 화면에 사람이 많아 카드가 70px보다 작아질 때만
 //    탁자 테두리를 따라 고르게 놓는 방식(위·아래 긴 변에 더 많이)을 씀
@@ -886,7 +975,7 @@ const offsetOf = s => (s - S.me + S.game.seats.length) % S.game.seats.length;
 function ringGeom(){
   const tb = $('table'), W = tb.clientWidth, H = tb.clientHeight, n = S.game.seats.length;
   const narrow = W < 760;
-  const labW = narrow ? 122 : 136, lab = 24;
+  const labW = W < 350 ? 94 : W < 420 ? 106 : narrow ? 122 : 136, lab = 24;
   const boxOf = (x, y, w, h) => ({ l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 });
   const hit = (a, b, m) => a.l < b.r + m && b.l < a.r + m && a.t < b.b + m && b.t < a.b + m;
   const spot = (mode, k, rx, ry) => {
@@ -901,12 +990,13 @@ function ringGeom(){
     const a = (270 - k * 360 / n) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), e = 2 / mode;
     return { x: W / 2 + rx * Math.sign(c) * Math.pow(Math.abs(c), e), y: H / 2 - ry * Math.sign(s) * Math.pow(Math.abs(s), e) };
   };
-  const tryFit = (cw, mode) => {
+  const tryFit = (cw, mode) => fitWith(cw, mode, false) || (narrow ? fitWith(cw, mode, true) : null);   // 좁은 화면: 더미·버림을 가운데로 바짝 모은 배치도 시도
+  const fitWith = (cw, mode, tight) => {
     const ch = cw * 1.42, pcw = Math.max(34, Math.min(64, Math.round(cw * 0.62)));
     const uw = Math.max(cw + 10, labW), uh = ch + lab + 6;
     const rx = W / 2 - uw / 2 - 8, ry = H / 2 - uh / 2 - 6;
     if (rx < uw * 0.5 || ry < uh * 0.3) return null;
-    const pd = uw / 2 + pcw / 2 + 22;
+    const pd = tight ? pcw / 2 + 9 : uw / 2 + pcw / 2 + 22;
     const piles = [boxOf(W / 2 - pd, H / 2, pcw + 10, pcw * 1.42 + 28), boxOf(W / 2 + pd, H / 2, pcw + 10, pcw * 1.42 + 28)];
     const C = []; for (let k = 0; k < n; k++) C.push(spot(mode, k, rx, ry));
     const units = C.map(q => boxOf(q.x, q.y, uw, uh));
@@ -941,7 +1031,7 @@ function ringCardHTML(g, s, geo, gc){
   const col = v != null ? gc[v] : null;
   const card = v != null ? cardHTML(v, { cls: (col ? 'grouped ' : '') + (S.pop === s ? 'pop' : ''), style: col ? `--g:${col}` : '' }) : '<div class="slot-empty"></div>';
   const icon = S.mode === 'online' && O.meta && st.id === O.meta.host ? '👑' : st.cpu ? '🤖' : '';
-  const label = s === S.me ? '나' : `${icon}${esc(st.name)} <b>${st.count}</b>장${st.away ? ' · 끊김' : ''}`;
+  const label = s === S.me ? '나' : `<span class="wn">${icon}${esc(st.name)}</span><span class="wc">&nbsp;<b>${st.count}</b>장${st.away ? ' · 끊김' : ''}</span>`;
   return `<div class="rc ${s === S.me ? 'me' : ''} ${turn ? 'turn' : ''} ${win ? 'win' : ''}" style="left:${p.x}px; top:${p.y}px" data-s="${s}">${card}<span class="who">${label}</span></div>`;
 }
 // 힘 합치기 띠: 같은 숫자 카드끼리 가운데 쪽으로 휜 빛나는 선으로 잇고, 큰 합계 배지
@@ -980,7 +1070,7 @@ function linksHTML(g, geo, gc){
     // 빈 곳이 없으면(아주 붐빌 때) 자기 묶음 카드의 윗부분에 붙임 — 다른 사람 자리는 가리지 않음
     const ownTop = P.map(p => ({ x: p.x, y: p.y - geo.uh / 2 + bh / 2 - 4 }));
     const freeOwn = q => { const b = { l: q.x - bw / 2, r: q.x + bw / 2, t: q.y - bh / 2, b: q.y + bh / 2 };
-      return !geo.C.some((c, k) => !mem.includes((S.me + k) % g.seats.length) && b.l < c.x + geo.uw / 2 && c.x - geo.uw / 2 < b.r && b.t < c.y + geo.uh / 2 && c.y - geo.uh / 2 < b.b)
+      return !geo.C.some((c, k) => !mem.includes((baseSeat() + k) % g.seats.length) && b.l < c.x + geo.uw / 2 && c.x - geo.uw / 2 < b.r && b.t < c.y + geo.uh / 2 && c.y - geo.uh / 2 < b.b)
         && !placed.some(o => b.l < o.x + o.w / 2 && o.x - o.w / 2 < b.r && b.t < o.y + o.h / 2 && o.y - o.h / 2 < b.b)
         && ![-1, 1].some(d => { const px = cx + d * geo.pd, pw = geo.pcw + 10, ph = geo.pcw * 1.42 + 28; return b.l < px + pw / 2 && px - pw / 2 < b.r && b.t < cy + ph / 2 && cy - ph / 2 < b.b; }); };
     const spotB = cands.find(free) || ownTop.find(freeOwn) || ownTop[0];
@@ -1032,7 +1122,7 @@ const discRect = () => elRect($('discBox').querySelector('.stack'));
 const deckRect = () => elRect($('deckBox').querySelector('.stack'));
 
 function render(){
-  const g = S.game; if (!g || S.me < 0) return;
+  const g = S.game; if (!g || (S.me < 0 && !O.spec)) return;
   const me = S.me, gc = groupColors(g);
   $('pauseBtn').classList.toggle('hidden', S.mode !== 'solo');
   $('soundBtn').textContent = prefs.sound ? '🔊' : '🔇';
@@ -1049,10 +1139,16 @@ function render(){
   const lastGone = lastDiscard(g);
   $('discBox').innerHTML = `<div class="stack">${lastGone != null ? cardHTML(lastGone) : '<div class="slot-empty"></div>'}</div><span>버림 <b>${goneTotal}</b></span>`;
 
+  if (O.spec) {   // 관전: 손패 없이 공개된 것만
+    $('msg').innerHTML = `<span class="spec-tag">👀 관전 중 ${watchList().length}명</span>${messageText(g, me, false)}`;
+    if (S.modal === 'gone') { const el = $('modalRoot').querySelector('.gone-grid'); if (el) el.innerHTML = goneCells(g); }
+    renderTimer(); S.pop = null;
+    return;
+  }
   // 아래: 나
-  const st = g.seats[me];
+  const st = g.seats[me], wc = S.mode === 'online' ? watchList().length : 0;
   $('myName').textContent = st.name + ' (나)';
-  $('mySub').innerHTML = `손패 ${st.count}장` + (S.newCards.length ? `<br><span class="newsub">방금 받은 카드 <b>${S.newCards.join(', ')}</b></span>` : '');
+  $('mySub').innerHTML = `손패 ${st.count}장${wc ? ` · 👀${wc}` : ''}` + (S.newCards.length ? `<br><span class="newsub">방금 받은 카드 <b>${S.newCards.join(', ')}</b></span>` : '');
   const myTurn = g.phase === 'play' && g.turn === me && !S.pending;
   if (S.sel != null && S.sel >= S.hand.length) S.sel = null;
   $('hand').className = 'hand' + (myTurn ? '' : ' off');
@@ -1112,12 +1208,12 @@ window.addEventListener('resize', () => { if (S.game && !$('gameScreen').classLi
 
 function renderTimer(){
   const g = S.game, pill = $('turnPill');
-  if (!g || S.me < 0) return;
+  if (!g || (S.me < 0 && !O.spec)) return;
   if (g.phase === 'over') { pill.className = 'pill turn-pill'; pill.textContent = '게임 끝'; return; }
   const left = Math.max(0, Math.ceil((g.stepEnds - clockNow()) / 1000));
   const st = g.seats[g.turn], mine = g.turn === S.me;
   pill.className = 'pill turn-pill' + (mine ? ' me' : '') + (mine && left <= CONFIG.HURRY_SECONDS ? ' hurry' : '');
-  pill.innerHTML = st.cpu ? `${esc(st.name)} 생각 중…` : `⏱ ${mine ? '내 차례' : esc(st.name) + ' 차례'} <span class="sec">${left}</span>`;
+  pill.innerHTML = st.cpu ? `<span class="tn">${esc(st.name)} 생각 중…</span>` : `⏱ <span class="tn">${mine ? '내 차례' : esc(st.name) + ' 차례'}</span> <span class="sec">${left}</span>`;
 }
 setInterval(() => { if (!$('gameScreen').classList.contains('hidden')) renderTimer(); }, 250);
 
@@ -1155,7 +1251,7 @@ function goneCells(g){
 $('goneBtn').onclick = () => {
   const g = S.game; if (!g) return;
   S.modal = 'gone';
-  showModal(`<h2>나간 카드</h2><p class="sub">나감 = 버림 더미에 있는 카드 · 남음 = 더미나 다른 사람 손에 아직 숨어 있는 카드${g.reshuffles ? '<br>(더미를 다시 섞으면 버린 카드가 더미로 돌아가요)' : ''}</p>
+  showModal(`<h2>나간 카드</h2><p class="sub">나감 = 버림 더미에 있는 카드 · 남음 = 더미나 ${O.spec ? '사람들' : '다른 사람'} 손에 아직 숨어 있는 카드${g.reshuffles ? '<br>(더미를 다시 섞으면 버린 카드가 더미로 돌아가요)' : ''}</p>
     <div class="gone-grid">${goneCells(g)}</div>
     <div class="modal-actions"><button class="btn primary" id="mOk">닫기</button></div>`, m => m.querySelector('#mOk').onclick = closeModal);
 };
@@ -1180,12 +1276,12 @@ $('rulesBtn').onclick = showRules;
 $('rulesBtnStart').onclick = showRules;
 $('menuBtn').onclick = () => {
   const g = S.game;
-  const info = g ? `${g.seats.length}명 · ${g.sec}초 · ${CONFIG.APP_VERSION}${S.mode === 'online' ? ` · 방 ${O.code}${O.isHost ? ' · 내가 심판' : ''}` : ''}` : '';
+  const info = g ? `${g.seats.length}명 · ${g.sec}초 · ${CONFIG.APP_VERSION}${S.mode === 'online' ? ` · 방 ${O.code}${O.spec ? ' · 👀 관전 중' : O.isHost ? ' · 내가 심판' : ''}` : ''}` : '';
   S.modal = 'menu';
   showModal(`<h2>메뉴</h2><p class="sub">${info}</p><div class="menu-list">
-      <button class="btn primary" id="mResume">계속하기</button>
+      <button class="btn primary" id="mResume">${O.spec ? '계속 보기' : '계속하기'}</button>
       <button class="btn" id="mRules">규칙 보기</button>
-      <button class="btn" id="mLeave">${S.mode === 'online' ? '방 나가기' : '처음으로'}</button></div>`, m => {
+      <button class="btn" id="mLeave">${O.spec ? '관전 그만하기' : S.mode === 'online' ? '방 나가기' : '처음으로'}</button></div>`, m => {
       m.querySelector('#mResume').onclick = closeModal;
       m.querySelector('#mRules').onclick = showRules;
       m.querySelector('#mLeave').onclick = () => S.mode === 'online' ? leaveRoom() : goHome();
@@ -1208,7 +1304,7 @@ function showResult(){
   }).join('');
   const online = S.mode === 'online', host = online && O.isHost;
   const buttons = online
-    ? `<button class="btn" id="mLeave">나가기</button>${host ? '<button class="btn primary" id="mAgain">다시 하기</button>' : ''}`
+    ? `<button class="btn" id="mLeave">${O.spec ? '관전 그만하기' : '나가기'}</button>${O.spec ? '<button class="btn primary" id="mStay">계속 보기</button>' : ''}${host ? '<button class="btn primary" id="mAgain">다시 하기</button>' : ''}`
     : `<button class="btn" id="mHome">처음으로</button><button class="btn primary" id="mAgain">다시 하기</button>`;
   S.modal = 'result';
   showModal(`<h2>${title}</h2><p class="sub">${online && !host ? '방장이 「다시 하기」를 누르면 대기실로 모여요' : '남은 카드가 적을수록 높은 순위예요'}</p>
@@ -1217,6 +1313,7 @@ function showResult(){
       const a = m.querySelector('#mAgain'), h = m.querySelector('#mHome'), l = m.querySelector('#mLeave');
       if (h) h.onclick = goHome;
       if (l) l.onclick = leaveRoom;
+      const y = m.querySelector('#mStay'); if (y) y.onclick = closeModal;
       if (a) a.onclick = online ? backToLobby : () => { closeModal(); startSolo(prefs.name || '나', { seats: g.seats.length, level: g.level, sec: g.sec }); };
     });
 }
@@ -1240,8 +1337,10 @@ function makeFirebaseNet(){
     update: map => db.ref().update(map),
     remove: path => db.ref(path).remove(),
     push: (path, v) => db.ref(path).push(v),
-    async txn(path, fn){ const r = await db.ref(path).transaction(fn); return r.committed; },
+    // applyLocally=false: 서버가 확정한 뒤에만 화면에 알림. 먼저 알리면 새 방장이 곧바로 hostBeat를 써서 이 거래가 스스로 취소됨
+    async txn(path, fn){ const r = await db.ref(path).transaction(fn, undefined, false); return r.committed; },
     onDisconnectSet: (path, v) => db.ref(path).onDisconnect().set(v),
+    onDisconnectRemove: path => db.ref(path).onDisconnect().remove(),
     cancelDisconnect: path => db.ref(path).onDisconnect().cancel(),
     onConnected(cb){ db.ref('.info/connected').on('value', s => cb(!!s.val())); },
   };
@@ -1268,7 +1367,8 @@ function normGame(g){
 }
 function normHand(h){ h = h || {}; return { cards: arr(h.cards).map(Number).sort((a, b) => a - b) }; }
 
-const O = { code: null, meta: null, players: {}, game: null, isHost: false, unsub: [], timers: [], hostTimers: [], hostUnsub: null, lastReject: 0, seatWaitToast: false };
+const O = { code: null, meta: null, players: {}, game: null, isHost: false, unsub: [], timers: [], hostTimers: [], hostUnsub: null, lastReject: 0, seatWaitToast: false,
+  spec: false, watchers: {}, watchJoined: 0 };   // 관전 중인지, 이 방의 관전자 목록, 내가 관전을 시작한 때
 
 async function connectOrExplain(){
   try { return await getNet(); }
@@ -1294,7 +1394,7 @@ $('createBtn').onclick = async () => {
       [`rooms/${code}/meta`]: { host: n.uid, status: 'lobby', created: now, hostBeat: now, v: CONFIG.APP_VERSION, settings: CONFIG.DEFAULTS },
       [`rooms/${code}/players/${n.uid}`]: { name, joined: now, online: true },
     });
-    enterRoom(code);
+    enterRoom(code, name);
   } catch (e) { infoModal('잠깐만요', '방을 만들지 못했어요. 다시 해 주세요'); }
   $('createBtn').disabled = false;
 };
@@ -1311,11 +1411,14 @@ $('joinBtn').onclick = () => {
   showModal(`<h2>방 코드 입력</h2><div class="code-big" id="cDigits"></div><p class="sub" id="cMsg" style="color:var(--seal); min-height:22px"></p>
     <div class="pad" id="cPad" style="grid-template-columns:repeat(3,1fr)">${[1,2,3,4,5,6,7,8,9].map(k => `<button class="btn" data-k="${k}">${k}</button>`).join('')}
       <button class="btn" data-k="clr">지우기</button><button class="btn" data-k="0">0</button><button class="btn" data-k="back">←</button></div>
-    <div class="modal-actions"><button class="btn" id="mNo">취소</button><button class="btn primary" id="mGo" disabled>들어가기</button></div>`, m => {
+    <div class="modal-actions ${CONFIG.ALLOW_WATCH ? 'three' : ''}"><button class="btn" id="mNo">취소</button>${CONFIG.ALLOW_WATCH ? '<button class="btn" id="mWatch" disabled>👀 관전</button>' : ''}<button class="btn primary" id="mGo" disabled>들어가기</button></div>`, m => {
+      const w = m.querySelector('#mWatch');
+      const lock = off => { m.querySelector('#mGo').disabled = off; if (w) w.disabled = off; };
       const draw = () => {
         m.querySelector('#cDigits').innerHTML = [0,1,2,3].map(i => `<span class="${typed[i] ? '' : 'empty'}">${typed[i] || ''}</span>`).join('');
-        m.querySelector('#mGo').disabled = typed.length !== 4;
+        lock(typed.length !== 4);
       };
+      m.classList.add('keypad');
       m.querySelector('#cPad').onclick = e => {
         const b = e.target.closest('button'); if (!b) return;
         const k = b.dataset.k;
@@ -1324,13 +1427,21 @@ $('joinBtn').onclick = () => {
       };
       m.querySelector('#mNo').onclick = closeModal;
       m.querySelector('#mGo').onclick = async () => {
-        m.querySelector('#mGo').disabled = true;
-        const why = await joinRoom(typed, name);
-        if (why !== true && $('modalRoot').contains(m)) { m.querySelector('#cMsg').textContent = why; m.querySelector('#mGo').disabled = false; }
+        lock(true);
+        const code = typed, why = await joinRoom(code, name);
+        if (why === true || !$('modalRoot').contains(m)) return;
+        if (why.watch && CONFIG.ALLOW_WATCH) { offerWatch(code, name, why.msg); return; }
+        m.querySelector('#cMsg').textContent = why.msg || why; lock(false);
+      };
+      if (w) w.onclick = async () => {
+        lock(true);
+        const why = await watchRoom(typed, name);
+        if (why !== true && $('modalRoot').contains(m)) { m.querySelector('#cMsg').textContent = why; lock(false); }
       };
       draw();
     });
 };
+// 돌려주는 값: true(들어감) · 글(안 되는 까닭) · { msg, watch }(자리가 없지만 관전은 됨)
 async function joinRoom(code, name){
   const n = await getNet().catch(() => null);
   if (!n) { closeModal(); connectOrExplain(); return '연결할 수 없어요'; }
@@ -1341,44 +1452,101 @@ async function joinRoom(code, name){
     const now = n.now();
     if (meta.status === 'lobby') {
       const others = Object.entries(players).filter(([u, p]) => u !== n.uid && p && p.online);
-      if (!players[n.uid] && others.length >= CONFIG.MAX_SEATS) return `자리가 없어요 (한 방에 ${CONFIG.MAX_SEATS}명까지)`;
+      if (!players[n.uid] && others.length >= CONFIG.MAX_SEATS) return { watch: true, msg: `자리가 없어요 (한 방에 ${CONFIG.MAX_SEATS}명까지)` };
       if (others.some(([, p]) => p.name === name)) return `이 방에 벌써 「${name}」이(가) 있어요. 다른 닉네임을 써 주세요`;
       await n.set(`rooms/${code}/players/${n.uid}`, { name, joined: (players[n.uid] && players[n.uid].joined) || now, online: true });
     } else {
       const game = normGame(await n.get(`rooms/${code}/game`));
       const mine = game && game.seats.find(s => s.id === n.uid);
       const back = game && game.seats.find(s => !s.cpu && s.name === name && !(players[s.id] && players[s.id].online));
-      if (!mine && !back) return game && game.phase === 'over'
+      if (!mine && !back) return { watch: true, msg: game && game.phase === 'over'
         ? '이번 판이 막 끝났어요. 방장이 「다시 하기」를 누르면 들어올 수 있어요'
-        : '이미 게임 중인 방이에요. 이번 판이 끝나면 들어올 수 있어요';
+        : '이미 게임 중인 방이에요. 이번 판이 끝나면 들어올 수 있어요' };
       await n.set(`rooms/${code}/players/${n.uid}`, { name: mine ? mine.name : back.name, joined: (players[n.uid] && players[n.uid].joined) || now, online: true });
     }
     closeModal();
-    enterRoom(code);
+    enterRoom(code, name);
     return true;
   } catch (e) { return '들어가지 못했어요. 다시 해 주세요'; }
 }
 
-function enterRoom(code){
+/* ---------- 관전 — 자리를 차지하지 않고 판을 지켜봄 (스콰드로·렉시오와 같은 방식) ----------
+   · rooms/{코드}/watchers/{uid} = { name, joined } 만 씀. players에 들어가지 않으므로
+     좌석 수·심판 이어받기·끊김 판정에 끼지 않음
+   · 손패(hands)·더미(secret)는 받지 않음. 보안규칙도 막음 (후지플러시-보안규칙.json) */
+async function watchRoom(code, name){
+  const n = await getNet().catch(() => null);
+  if (!n) { closeModal(); connectOrExplain(); return '연결할 수 없어요'; }
+  try {
+    const meta = await n.get(`rooms/${code}/meta`);
+    if (!meta) return '그런 방이 없어요. 코드를 다시 확인해 주세요';
+    const ws = await n.get(`rooms/${code}/watchers`) || {};
+    const others = Object.keys(ws).filter(u => u !== n.uid && ws[u] && ws[u].name).length;
+    if (others >= CONFIG.MAX_WATCHERS) return `관전석이 꽉 찼어요 (한 방에 ${CONFIG.MAX_WATCHERS}명까지)`;
+    const joined = (ws[n.uid] && ws[n.uid].joined) || n.now();
+    await n.set(`rooms/${code}/watchers/${n.uid}`, { name, joined });
+    enterRoom(code, name, joined);
+    return true;
+  } catch (e) { return '관전하지 못했어요. 다시 해 주세요'; }
+}
+// 「들어가기」가 안 될 때(자리 없음·게임 중) 관전으로 안내
+function offerWatch(code, name, msg){
+  showModal(`<h2>들어갈 수 없어요</h2><p class="sub">${esc(msg)}<br>대신 <b>관전</b>으로 판을 지켜볼 수 있어요.</p>
+    <div class="modal-actions"><button class="btn" id="mNo">닫기</button><button class="btn primary" id="mWatch">👀 관전하기</button></div>`, m => {
+      m.querySelector('#mNo').onclick = closeModal;
+      m.querySelector('#mWatch').onclick = async () => {
+        m.querySelector('#mWatch').disabled = true;
+        const why = await watchRoom(code, name);
+        if (why !== true && $('modalRoot').contains(m)) infoModal('관전할 수 없어요', esc(why));
+      };
+    });
+}
+function watchList(){ return Object.values(O.watchers || {}).filter(w => w && w.name).sort((a, b) => (a.joined || 0) - (b.joined || 0)); }
+function watchLine(){
+  const l = watchList(); if (!l.length) return '';
+  const max = CONFIG.WATCH_NAMES_MAX;
+  return `👀 관전 ${l.length}/${CONFIG.MAX_WATCHERS}명: ${l.slice(0, max).map(w => w.name).join(', ')}${l.length > max ? ` 외 ${l.length - max}명` : ''}`;
+}
+
+let connHooked = false;
+// 연결될 때마다 내 접속 표시를 다시 씀 (플레이어: players/online, 관전자: watchers 줄)
+function markPresence(){
+  if (!net || !O.code) return;
+  const base = `rooms/${O.code}`;
+  if (O.spec) {
+    net.onDisconnectRemove(`${base}/watchers/${net.uid}`);
+    net.set(`${base}/watchers/${net.uid}`, { name: O.name, joined: O.watchJoined }).catch(() => {});
+  } else {
+    net.onDisconnectSet(`${base}/players/${net.uid}/online`, false);
+    net.set(`${base}/players/${net.uid}/online`, true).catch(() => {});
+  }
+}
+// watchJoined가 있으면 관전으로 들어감
+function enterRoom(code, name, watchJoined){
   cleanupOnline();
   clearInterval(soloTimer); soloTimer = null; S.engine = null;
   S.mode = 'online'; S.game = null; S.me = -1; resetView();
-  O.code = code; O.lastReject = net.now();
-  sess.set('ff_room', { code, name: prefs.name });
+  O.code = code; O.lastReject = net.now(); O.name = name || prefs.name;
+  O.spec = !!watchJoined; O.watchJoined = watchJoined || 0;
+  document.body.classList.toggle('spec', O.spec);
+  sess.set('ff_room', { code, name: O.name, spec: O.spec });
   const base = `rooms/${code}`;
-  net.onConnected(c => {
+  // 연결 감시는 한 번만 걸고 지금 상태를 봄 (방마다 걸면 지난 방의 감시가 남아 관전자를 플레이어로 되살릴 수 있음)
+  if (!connHooked) {
+    connHooked = true;
+    net.onConnected(c => { if (!O.code) return; $('netBanner').classList.toggle('show', !c); if (c) markPresence(); });
+  } else markPresence();
+  O.unsub.push(net.on(`${base}/watchers`, w => {
     if (O.code !== code) return;
-    $('netBanner').classList.toggle('show', !c);
-    if (!c) return;
-    net.onDisconnectSet(`${base}/players/${net.uid}/online`, false);
-    net.set(`${base}/players/${net.uid}/online`, true).catch(() => {});
-  });
+    O.watchers = w || {};
+    if (O.meta && O.meta.status === 'lobby') renderLobby(); else if (S.game) render();
+  }));
   O.unsub.push(net.on(`${base}/meta`, meta => {
     if (O.code !== code) return;
     if (!meta) return roomClosed();
     const was = O.meta && O.meta.status;
     O.meta = meta;
-    const amHost = meta.host === net.uid;
+    const amHost = meta.host === net.uid && !O.spec;   // 관전자는 심판을 맡지 않음
     if (amHost && !O.isHost) becomeHost();
     if (!amHost && O.isHost) stopHost();
     if (meta.status === 'lobby') {
@@ -1398,7 +1566,7 @@ function enterRoom(code){
     if (!O.game) return;
     if (O.meta && O.meta.status !== 'lobby') { showScreen('gameScreen'); applyOnline(); }
   }));
-  O.unsub.push(net.on(`${base}/hands/${net.uid}`, h => { setHand(normHand(h).cards); if (S.game) render(); }));
+  if (!O.spec) O.unsub.push(net.on(`${base}/hands/${net.uid}`, h => { setHand(normHand(h).cards); if (S.game) render(); }));
   O.timers.push(setInterval(checkHostAlive, 2000));
   O.timers.push(setInterval(() => { if (S.pending && Date.now() - S.pendingAt > 6000) { S.pending = false; render(); } }, 1000));
 }
@@ -1406,12 +1574,13 @@ function enterRoom(code){
 function applyOnline(){
   const g = O.game; if (!g) return;
   S.game = g;
-  S.me = g.seats.findIndex(s => s.id === net.uid);
-  if (S.me < 0 && g.phase !== 'over' && !O.seatWaitToast) { O.seatWaitToast = true; toast('내 자리를 찾는 중이에요…', false, 2400); }
+  S.me = O.spec ? -1 : g.seats.findIndex(s => s.id === net.uid);   // 관전자는 자리 없음(-1)
+  if (!O.spec && S.me < 0 && g.phase !== 'over' && !O.seatWaitToast) { O.seatWaitToast = true; toast('내 자리를 찾는 중이에요…', false, 2400); }
   if (S.me >= 0) O.seatWaitToast = false;
   onGameChanged();
 }
 function sendOnline(a){
+  if (O.spec) return;   // 관전자는 행동을 보내지 않음
   S.pending = true; S.pendingAt = Date.now();
   if (O.isHost && O.engine) {
     const r = O.engine.act(S.me, a);
@@ -1433,13 +1602,14 @@ function cleanupOnline(){
   O.unsub.forEach(f => { try { f(); } catch (e) {} }); O.unsub = [];
   O.timers.forEach(t => clearInterval(t)); O.timers = [];
   stopHost(); hideAnnounce();
-  if (net && O.code) { try { net.cancelDisconnect(`rooms/${O.code}/players/${net.uid}/online`); } catch (e) {} }
-  Object.assign(O, { code: null, meta: null, players: {}, game: null, engine: null });
+  if (net && O.code) { try { net.cancelDisconnect(O.spec ? `rooms/${O.code}/watchers/${net.uid}` : `rooms/${O.code}/players/${net.uid}/online`); } catch (e) {} }
+  Object.assign(O, { code: null, meta: null, players: {}, game: null, engine: null, spec: false, watchers: {}, watchJoined: 0 });
+  document.body.classList.remove('spec');
   $('netBanner').classList.remove('show');
   closeModal();
 }
 async function checkHostAlive(){
-  const m = O.meta; if (!m || O.isHost || !net) return;
+  const m = O.meta; if (!m || O.isHost || !net || O.spec) return;   // 관전자는 심판 이어받기 후보가 아님
   if (net.now() - (m.hostBeat || 0) <= CONFIG.HOST_TIMEOUT_SEC * 1000) return;
   const cands = Object.entries(O.players).filter(([u, p]) => p && p.online && u !== m.host).sort((a, b) => a[1].joined - b[1].joined);
   if (!cands.length || cands[0][0] !== net.uid) return;
@@ -1453,12 +1623,12 @@ async function checkHostAlive(){
 /* ---------- 방장(심판) ---------- */
 async function becomeHost(){
   O.isHost = true;
-  const base = `rooms/${O.code}`;
+  const code = O.code, base = `rooms/${code}`;
   O.hostTimers = [];
   const beat = () => net.update({ [`${base}/meta/hostBeat`]: net.now() }).catch(() => {});
   beat();
   O.hostTimers.push(setInterval(beat, CONFIG.HOST_BEAT_SEC * 1000));
-  O.engine = makeEngine({
+  const E = O.engine = makeEngine({
     now: () => net.now(),
     commit: (g, H, P) => {
       const hands = {};
@@ -1467,13 +1637,17 @@ async function becomeHost(){
     },
     isAway: i => { const s = O.engine && O.engine.game && O.engine.game.seats[i]; return !!s && !s.cpu && !(O.players[s.id] && O.players[s.id].online); },
   });
+  // 판을 읽어 오는 사이 방을 나갔거나 방장이 또 바뀌었으면 심판을 시작하지 않음
+  const gone = () => !O.isHost || O.code !== code || O.engine !== E;
   // 이어받은 경우: 판·모든 패·더미를 읽어 와서 계속
   if (O.meta && O.meta.status !== 'lobby') {
     const g = normGame(await net.get(`${base}/game`));
+    if (gone()) return;
     if (g) {
       const H = {};
       for (const s of g.seats) H[s.id] = normHand(await net.get(`${base}/hands/${s.id}`));
       const P = arr((await net.get(`${base}/secret`) || {}).deck).map(Number);
+      if (gone()) return;
       O.engine.load(g, H, P);
       if (g.phase === 'play') { g.turnAt = net.now(); g.stepEnds = net.now() + g.sec * 1000; g.cpuAt = 0; }
       hostSyncPlayers();
@@ -1518,13 +1692,13 @@ function lobbyHumans(){ return Object.entries(O.players).filter(([, p]) => p && 
 function renderLobby(){
   const m = O.meta; if (!m) return;
   const set = Object.assign({}, CONFIG.DEFAULTS, m.settings || {});
-  const host = m.host === net.uid;
+  const host = m.host === net.uid && !O.spec;
   $('lobbyCode').innerHTML = O.code.split('').map(d => `<span>${d}</span>`).join('');
   const humans = lobbyHumans();
   const total = Math.max(set.seats, humans.length, CONFIG.MIN_SEATS);
   let html = '';
   for (let k = 0; k < CONFIG.MAX_SEATS; k++) {
-    if (k < humans.length) { const [u, p] = humans[k]; html += `<div class="seat filled ${u === net.uid ? 'me' : ''}"><span class="who">${u === m.host ? '👑 방장' : '친구'}${u === net.uid ? ' · 나' : ''}</span><span class="nm">${esc(p.name)}</span></div>`; }
+    if (k < humans.length) { const [u, p] = humans[k]; html += `<div class="seat filled ${u === net.uid && !O.spec ? 'me' : ''}"><span class="who">${u === m.host ? '👑 방장' : '친구'}${u === net.uid && !O.spec ? ' · 나' : ''}</span><span class="nm">${esc(p.name)}</span></div>`; }
     else if (k < total) html += `<div class="seat cpu"><span class="who">빈자리</span><span class="nm">🤖 컴퓨터</span></div>`;
     else html += `<div class="seat"><span class="who">　</span><span class="nm">—</span></div>`;
   }
@@ -1537,12 +1711,14 @@ function renderLobby(){
   row('level', [[0, '쉬움'], [1, '보통']]);
   row('sec', CONFIG.SEC_OPTIONS.map(s => [s, `${s}초`]));
   $('startBtn').classList.toggle('hidden', !host);
-  $('lobbyMsg').textContent = host
+  $('lobbyWatch').textContent = watchLine();
+  $('leaveLobbyBtn').textContent = O.spec ? '관전 그만하기' : '나가기';
+  $('lobbyMsg').textContent = O.spec ? '👀 관전 중이에요 · 게임이 시작되면 판이 보여요' : host
     ? (humans.length < 2 ? '친구들에게 방 코드를 알려 주세요 · 혼자서도 컴퓨터와 시작할 수 있어요' : `${humans.length}명${total > humans.length ? ` + 컴퓨터 ${total - humans.length}명` : ''}으로 시작해요`)
     : '방장이 시작하길 기다리는 중…';
 }
 $('lobbyOpts').addEventListener('click', e => {
-  const b = e.target.closest('.tg'); if (!b || b.disabled || !O.meta || O.meta.host !== net.uid) return;
+  const b = e.target.closest('.tg'); if (!b || b.disabled || !O.meta || O.meta.host !== net.uid || O.spec) return;
   const opt = b.parentElement.dataset.opt;
   const set = Object.assign({}, CONFIG.DEFAULTS, O.meta.settings || {}, { [opt]: Number(b.dataset.v) });
   net.set(`rooms/${O.code}/meta/settings`, set).catch(() => {});
@@ -1560,7 +1736,9 @@ $('startBtn').onclick = () => {
 };
 $('leaveLobbyBtn').onclick = () => leaveRoom();
 async function leaveRoom(){
-  if (net && O.code) {
+  if (net && O.code && O.spec) {
+    try { await net.remove(`rooms/${O.code}/watchers/${net.uid}`); } catch (e) {}
+  } else if (net && O.code) {
     const code = O.code, base = `rooms/${code}`;
     const others = Object.entries(O.players).filter(([u, p]) => p && p.online && u !== net.uid).sort((a, b) => a[1].joined - b[1].joined);
     try {
@@ -1591,7 +1769,7 @@ renderStart();
   if (r && onlineReady()) {
     $('nameInput').value = r.name || '';
     prefs.name = r.name || prefs.name;
-    const ok = await joinRoom(r.code, r.name);
+    const ok = r.spec ? await watchRoom(r.code, r.name) : await joinRoom(r.code, r.name);
     if (ok !== true) sess.set('ff_room', null);
   }
 })();
